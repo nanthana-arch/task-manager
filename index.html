@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Task Manager — Advanced (Offline)</title>
+
+  <!-- FullCalendar (global bundle) -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
+  <!-- jsPDF (for report generation) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Student Task Manager — Advanced (Offline)</h1>
+    <div class="header-controls">
+      <input id="search" placeholder="Search tasks, tags, descriptions..." />
+      <select id="filterStatus">
+        <option value="all">All Statuses</option>
+        <option value="pending">Pending</option>
+        <option value="inprogress">In Progress</option>
+        <option value="completed">Completed</option>
+      </select>
+      <select id="sortBy">
+        <option value="deadlineAsc">Deadline ↑</option>
+        <option value="deadlineDesc">Deadline ↓</option>
+        <option value="titleAsc">Title A→Z</option>
+        <option value="priorityDesc">Priority H→L</option>
+      </select>
+      <button id="themeToggle" title="Toggle dark mode">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="left">
+      <form id="taskForm" class="card" aria-label="Task form">
+        <h2>Add / Edit Task</h2>
+        <input id="taskTitle" placeholder="Title" required />
+        <textarea id="taskDesc" placeholder="Description"></textarea>
+        <div class="row">
+          <input id="taskDeadline" type="date" required />
+          <select id="taskPriority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <input id="taskTags" placeholder="Tags (comma separated)" />
+        <input id="taskSubtasks" placeholder="Subtasks (pipe | separated)" />
+        <div class="row buttons">
+          <button type="submit" id="saveBtn">Save Task</button>
+          <button type="button" id="clearBtn">Clear</button>
+        </div>
+      </form>
+
+      <div class="card small">
+        <h3>Quick Actions</h3>
+        <button id="completeAllDue">Mark today's tasks Completed</button>
+        <button id="clearCompleted">Delete all Completed</button>
+        <button id="exportBtn">Export JSON</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none" />
+        <button id="importBtn">Import JSON</button>
+        <button id="reportBtn">Generate PDF Report</button>
+      </div>
+
+      <div class="card small">
+        <h3>Progress & Analytics</h3>
+        <div class="progressWrap">
+          <div id="progressBar" class="progressBar"></div>
+        </div>
+        <p id="progressText">0/0 tasks completed</p>
+      </div>
+
+      <div class="card calendarCard">
+        <h3>Calendar</h3>
+        <div id="calendar"></div>
+      </div>
+    </aside>
+
+    <section class="right">
+      <div class="card taskListCard">
+        <h3>Tasks</h3>
+        <div id="taskList" class="taskList" role="list"></div>
+        <div id="infiniteLoader" class="loader">Click to load more</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Advanced offline version — Save files locally. Works without any server.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

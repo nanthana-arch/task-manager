@@ -1,0 +1,41 @@
+:root{
+  --bg:#f4f7fb; --card:#fff; --accent:#4a8cff; --muted:#6f7480; --danger:#e05a5a; --good:#6ad29f;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:var(--bg);margin:0;color:#222}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(90deg,#fff,#f6f9ff)}
+.topbar h1{margin:0;font-size:18px}
+.header-controls{display:flex;align-items:center;gap:8px}
+.header-controls input,.header-controls select{padding:8px;border-radius:8px;border:1px solid #e4e7ee}
+.container{display:flex;gap:18px;padding:16px;max-width:1200px;margin:12px auto}
+.left{flex:0 0 380px}
+.right{flex:1}
+.card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 20px rgba(34,40,50,0.06);margin-bottom:14px}
+.card.small{padding:10px}
+#taskForm input,#taskForm textarea,#taskForm select{width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid #e6e9ef}
+.row{display:flex;gap:8px}
+.row.buttons{justify-content:flex-end}
+button{background:var(--accent);color:#fff;padding:8px 10px;border:none;border-radius:8px;cursor:pointer}
+button.secondary{background:#9aa2b6}
+.progressWrap{background:#eef3ff;border-radius:10px;height:16px;overflow:hidden;margin:8px 0}
+.progressBar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#8bd39e);transition:width .5s ease}
+.taskList{display:grid;gap:10px}
+.taskItem{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;border:1px solid #f0f2f7;background:linear-gradient(180deg,#fff,#fbfdff)}
+.taskLeft{flex:1}
+.taskTitle{font-weight:700;margin:0}
+.taskMeta{font-size:12px;color:var(--muted)}
+.badge{padding:6px 8px;border-radius:8px;font-size:12px;color:#fff}
+.badge-pending{background:#f3b46a}
+.badge-inprogress{background:var(--accent)}
+.badge-completed{background:#8bd39e;color:#065}
+.priority-high{border-left:4px solid #ff7b7b}
+.priority-medium{border-left:4px solid #ffd66b}
+.priority-low{border-left:4px solid #8bd39e}
+.taskActions{display:flex;gap:6px}
+.calendarCard{min-height:320px}
+#calendar{max-width:100%}
+.loader{cursor:pointer;color:#666;text-align:center;padding:8px}
+@media(max-width:900px){.container{flex-direction:column;padding:10px}.left{flex-basis:auto}}
+
+/* Dark mode */
+body.dark{--bg:#0f1724;--card:#0b1220;--accent:#6ea8ff;--muted:#9aa4b2;--danger:#ff8a8a;--good:#72e0b8;color:#e6eef7}
